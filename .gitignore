@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+venv/
+__pycache__/
+node_modules/
+*.db
+*.sqlite*
+reference/pilot_pack.zip
+reference/1797841775583-dellivery_pack_v1.1.zip
