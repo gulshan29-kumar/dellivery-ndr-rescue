@@ -525,8 +525,10 @@ class TMSClient:
     ) -> dict[str, Any]:
         if not line1.strip() or not landmark.strip() or not city.strip():
             raise ValueError("line1, landmark, and city are required")
-        if re.fullmatch(r"[0-9]{6}", pincode) is None:
-            raise ValueError("pincode must contain exactly six digits")
+        if re.fullmatch(r"[1-9][0-9]{5}", pincode) is None:
+            raise ValueError(
+                "pincode must contain exactly six digits and start from 1-9"
+            )
         return await self._write(
             api_key,
             awb,

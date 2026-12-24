@@ -54,5 +54,7 @@ def get_db() -> Generator[Session, None, None]:
 
 def init_db() -> None:
     from backend import models
+    from backend.brand_config import seed_brand_configs
 
     models.Base.metadata.create_all(bind=engine)
+    seed_brand_configs()
