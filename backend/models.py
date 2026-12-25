@@ -20,7 +20,10 @@ class Conversation(Base):
     brand: Mapped[str] = mapped_column(String(100))
     reason_code: Mapped[str] = mapped_column(String(64))
     language: Mapped[str] = mapped_column(String(32))
-    status: Mapped[str] = mapped_column(String(32), default="open")
+    status: Mapped[str] = mapped_column(String(32), default="INITIATED")
+    pending_action: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    context: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    reminder_count: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -44,6 +47,8 @@ class Message(Base):
     )
     role: Mapped[str] = mapped_column(String(32))
     text: Mapped[str] = mapped_column(Text)
+    prompt_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    completion_tokens: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
 
     conversation: Mapped[Conversation] = relationship(back_populates="messages")

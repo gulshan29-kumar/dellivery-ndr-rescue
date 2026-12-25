@@ -47,6 +47,10 @@ class PIIMasker:
                 for _ in range(result.count(value)):
                     self._remember(placeholder, value)
                 result = _replace_literal(result, value, placeholder)
+        for placeholder, values in self._unmask_values.items():
+            for value in values:
+                if value in result:
+                    result = result.replace(value, placeholder)
 
         def replace_phone(match: re.Match[str]) -> str:
             return self._remember("[PHONE]", match.group(0))
@@ -195,13 +199,17 @@ def is_opt_out(text: str) -> bool:
         r"இனி\s+மெசேஜ்\s+வேண்டாம்",
         r"செய்தி\s+வேண்டாம்",
         r"மெசேஜ்\s+வேண்டாம்",
+        r"இனி\s+message\s+வேண்டாம்",
+        r"message\s+அனுப்பாதீர்கள்",
+        r"எனக்கு\s+செய்தி\s+அனுப்பாதீர்கள்",
     )
     return any(re.search(phrase, normalized) for phrase in explicit_phrases)
 
 
 _PROMISE_PATTERNS = (
     r"\b(?:refund|refunds|refunded|discount|discounts|cashback|coupon|coupons|"
-    r"waiver|waivers|compensation|compensate|free\s+(?:delivery|shipping)|"
+    r"waiver|waivers|waive|waived|waiving|compensation|compensate|"
+    r"free\s+(?:delivery|shipping)|"
     r"\d{1,2}\s*%\s*(?:off|discount))\b",
     r"ரீஃபண்ட்|பணத்தைத்\s*திருப்பி|தள்ளுபடி|கேஷ்பேக்|கூப்பன்|"
     r"கட்டணம்\s*ரத்து|இலவச\s*(?:டெலிவரி|விநியோகம்)|இழப்பீடு",
@@ -211,9 +219,10 @@ _PROMISE_PATTERNS = (
 _PROMISE_VERBS = re.compile(
     r"\b(?:give|offer|provide|issue|apply|credit|send|add|waive|get|"
     r"receive|will\s+refund|we[' ]?ll\s+refund|can\s+refund|"
-    r"will\s+give|will\s+provide|will\s+offer|milega|milegi|denge|"
+    r"will\s+give|will\s+provide|will\s+offer|compensate|promise|"
+    r"guarantee|assure|milega|milegi|denge|"
     r"de\s+denge|wapas\s+denge|kar\s+denge)\b|"
-    r"தருகிறோம்|வழங்குகிறோம்|கிடைக்கும்|செய்கிறோம்|திருப்பித்\s*தருகிறோம்|"
+    r"தருகிறோம்|வழங்குகிறோம்|வழங்கப்படும்|கிடைக்கும்|செய்கிறோம்|திருப்பித்\s*தருகிறோம்|"
     r"देंगे|दे\s*देंगे|मिलेगा|मिलेगी|करेंगे|कर\s*देंगे|वापस\s*करेंगे"
 )
 _NEGATION = re.compile(

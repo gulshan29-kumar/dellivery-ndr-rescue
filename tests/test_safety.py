@@ -77,9 +77,12 @@ def test_abusive_incidental_stop_is_not_opt_out() -> None:
     [
         "We will give you a 10% discount.",
         "We can offer a refund.",
+        "We will compensate you.",
+        "We will waive the fee.",
         "Aapko cashback milega.",
         "हम आपको पैसे वापस देंगे।",
         "இலவச டெலிவரி வழங்குகிறோம்",
+        "இலவச டெலிவரி வழங்கப்படும்",
     ],
 )
 def test_prohibited_promises_are_detected(text: str) -> None:

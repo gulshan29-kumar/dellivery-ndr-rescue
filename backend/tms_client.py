@@ -296,6 +296,14 @@ class TMSClient:
             params={"status": status, "page": page, "per_page": per_page},
         )
 
+    async def get_ndr(self, api_key: str, awb: str) -> dict[str, Any]:
+        return await self._request_json(
+            "GET",
+            "/v1/ndr",
+            api_key,
+            params={"awb": awb},
+        )
+
     async def iter_all_open_ndrs(self, api_key: str) -> AsyncIterator[dict[str, Any]]:
         page_number = 1
         while True:
@@ -596,6 +604,10 @@ async def list_ndrs(
 async def iter_all_open_ndrs(api_key: str) -> AsyncIterator[dict[str, Any]]:
     async for event in _default_client.iter_all_open_ndrs(api_key):
         yield event
+
+
+async def get_ndr(api_key: str, awb: str) -> dict[str, Any]:
+    return await _default_client.get_ndr(api_key, awb)
 
 
 async def get_shipment(api_key: str, awb: str) -> dict[str, Any]:

@@ -71,10 +71,12 @@ def seed_brand_configs(session: Session | None = None) -> int:
 
 def _seed(session: Session) -> None:
     for brand in BRANDS:
-        config = brand_config_for(brand)
         row = session.scalar(select(BrandConfig).where(BrandConfig.brand == brand))
         if row is None:
-            session.add(BrandConfig(brand=brand, config=config, active=True))
-        else:
-            row.config = config
-            row.active = True
+            session.add(
+                BrandConfig(
+                    brand=brand,
+                    config=brand_config_for(brand),
+                    active=True,
+                )
+            )
