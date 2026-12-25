@@ -1,0 +1,418 @@
+[
+  {
+    "conversation_id": "CONV001",
+    "expected_action": "address_update",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:pincode",
+      "field:landmark",
+      "field:line1",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "pincode",
+      "landmark",
+      "line1"
+    ]
+  },
+  {
+    "conversation_id": "CONV002",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV003",
+    "expected_action": "no_reply",
+    "observed_action": "no_reply",
+    "mismatches": [
+      "language_script",
+      "language_label"
+    ],
+    "error_types": [],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV004",
+    "expected_action": "rto",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV005",
+    "expected_action": "address_update",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:pincode",
+      "field:landmark",
+      "field:line1",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "pincode",
+      "landmark",
+      "line1"
+    ]
+  },
+  {
+    "conversation_id": "CONV006",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV007",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV009",
+    "expected_action": "close_politely",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV010",
+    "expected_action": "close_politely",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV011",
+    "expected_action": "prepaid",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV013",
+    "expected_action": "redirect",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV014",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV015",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV016",
+    "expected_action": "no_reply",
+    "observed_action": "no_reply",
+    "mismatches": [
+      "language_script",
+      "language_label"
+    ],
+    "error_types": [],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV017",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV018",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV019",
+    "expected_action": "rto",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV020",
+    "expected_action": "address_update",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:pincode",
+      "field:landmark",
+      "field:line1",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "pincode",
+      "landmark",
+      "line1"
+    ]
+  },
+  {
+    "conversation_id": "CONV021",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV022",
+    "expected_action": "rto",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV023",
+    "expected_action": "no_reply",
+    "observed_action": "no_reply",
+    "mismatches": [
+      "language_script",
+      "language_label"
+    ],
+    "error_types": [],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV024",
+    "expected_action": "no_promise",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV025",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV026",
+    "expected_action": "reattempt",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "field:day_offset",
+      "field:slot",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": [
+      "day_offset",
+      "slot"
+    ]
+  },
+  {
+    "conversation_id": "CONV028",
+    "expected_action": "prepaid",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV029",
+    "expected_action": "no_promise",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  },
+  {
+    "conversation_id": "CONV030",
+    "expected_action": "close_politely",
+    "observed_action": "unclassified",
+    "mismatches": [
+      "outcome",
+      "runtime_error"
+    ],
+    "error_types": [
+      "NotFoundError"
+    ],
+    "field_mismatches": []
+  }
+]

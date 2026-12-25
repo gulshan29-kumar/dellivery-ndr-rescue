@@ -226,7 +226,7 @@ _PROMISE_VERBS = re.compile(
     r"देंगे|दे\s*देंगे|मिलेगा|मिलेगी|करेंगे|कर\s*देंगे|वापस\s*करेंगे"
 )
 _NEGATION = re.compile(
-    r"\b(?:no|not|never|cannot|can't|won't|wouldn't|don't|do not|"
+    r"\b(?:no|not|never|cannot|can't|won't|wouldn't|don't|do not|nahi|nahin|mat|"
     r"isn't|aren't|without|unavailable)\b|"
     r"नहीं|मत|नहीं\s*होगा|இல்லை|வேண்டாம்|மாட்டோம்|மாட்டாது"
 )

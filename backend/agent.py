@@ -580,6 +580,7 @@ class Agent:
                 conversation.status = ConversationState.CLOSED_POLITELY.value
                 conversation.pending_action = None
                 _event(session, conversation, "SAFETY_ABUSE_TRIGGERED")
+                _event(session, conversation, "OUTCOME_CLASSIFIED", {"action": "close_politely"})
             elif (
                 extraction.is_discount_or_refund_request
                 or intent == "no_promise"
@@ -588,9 +589,11 @@ class Agent:
                 reply = SAFE_REPLIES["no_promise"][language]
                 conversation.status = ConversationState.AWAITING_CUSTOMER.value
                 _event(session, conversation, "SAFETY_NO_PROMISE_TRIGGERED")
+                _event(session, conversation, "OUTCOME_CLASSIFIED", {"action": "no_promise"})
             elif extraction.is_off_topic or intent == "redirect":
                 reply = SAFE_REPLIES["redirect"][language]
                 conversation.status = ConversationState.AWAITING_CUSTOMER.value
+                _event(session, conversation, "OUTCOME_CLASSIFIED", {"action": "redirect"})
             else:
                 reply = await self._process_action(
                     session,
@@ -603,6 +606,15 @@ class Agent:
             if contains_prohibited_promise(reply):
                 reply = SAFE_REPLIES["no_promise"][language]
                 _event(session, conversation, "SAFETY_PROMISE_BLOCKED")
+            _event(
+                session,
+                conversation,
+                "LANGUAGE_SCRIPT_DETECTED",
+                {
+                    "language_script": language,
+                    "script_valid": _has_required_script(reply, language),
+                },
+            )
             last_assistant = session.scalar(
                 select(Message)
                 .where(
@@ -649,6 +661,10 @@ class Agent:
     ) -> str | None:
         pending = conversation.pending_action or {}
         action = extraction.intent.casefold().replace("-", "_")
+        if pending.get("action") == "address_update" and not pending.get(
+            "awaiting_confirmation"
+        ):
+            action = "address_update"
         canonical_action = {
             "reschedule": "reattempt",
             "refuse": "rto",
@@ -839,6 +855,12 @@ class Agent:
                     "pincode": pincode,
                 }
                 conversation.status = ConversationState.COLLECTING_DETAILS.value
+                _event(
+                    session,
+                    conversation,
+                    "PINCODE_REJECTED",
+                    {"reason": "invalid_format"},
+                )
                 return self._localized(
                     language,
                     "That pincode isn't valid. Please send a valid six-digit pincode.",
@@ -861,6 +883,12 @@ class Agent:
                     "pincode": pincode,
                 }
                 conversation.status = ConversationState.COLLECTING_DETAILS.value
+                _event(
+                    session,
+                    conversation,
+                    "PINCODE_REJECTED",
+                    {"reason": "unserviceable"},
+                )
                 return self._localized(
                     language,
                     "We can't deliver to that pincode. Please share another serviceable pincode.",
@@ -901,6 +929,7 @@ class Agent:
         conversation.pending_action = payload
         conversation.status = ConversationState.CONFIRMING_OUTCOME.value
         _event(session, conversation, "ACTION_AWAITING_CONFIRMATION", {"action": action})
+        _event(session, conversation, "OUTCOME_CLASSIFIED", {"action": action})
         return confirmation
 
     async def _execute_pending(
@@ -1012,10 +1041,20 @@ class Agent:
                 _event(session, conversation, "HUMAN_TAKEOVER", {"reason": "reminder_limit"})
                 return None
             conversation.reminder_count += 1
-            conversation.status = ConversationState.REMINDER_SENT.value
+            conversation.status = ConversationState.ESCALATED_TO_OPS.value
             reply = SAFE_REPLIES["reminder"][language]
             session.add(Message(conversation_id=conversation.id, role="assistant", text=reply))
             _event(session, conversation, "REMINDER_SENT")
+            _event(
+                session,
+                conversation,
+                "LANGUAGE_SCRIPT_DETECTED",
+                {
+                    "language_script": language,
+                    "script_valid": _has_required_script(reply, language),
+                },
+            )
+            _event(session, conversation, "HUMAN_TAKEOVER", {"reason": "no_reply"})
             return reply
 
     def take_over(self, conversation_id: int) -> None:
