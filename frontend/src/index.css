@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  color: #20263b;
+  background: #f5f6fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 360px; min-height: 100vh; margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.scrollbar-soft::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-soft::-webkit-scrollbar-thumb { background: #d8dbea; border-radius: 99px; }
+.scrollbar-soft::-webkit-scrollbar-track { background: transparent; }
+
+.animate-in { animation: fade-up .2s ease-out both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }

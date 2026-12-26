@@ -7,6 +7,9 @@ from backend.db import SessionLocal
 from backend.models import BrandConfig
 
 
+_BRAND_CONFIG_OVERRIDES: dict[str, dict[str, Any]] = {}
+
+
 BRANDS = (
     "Bewakoof",
     "Bombay Shaving Co",
@@ -48,6 +51,8 @@ DEFAULT_BRAND_CONFIG: dict[str, Any] = {
 
 
 def brand_config_for(brand: str | None) -> dict[str, Any]:
+    if brand in _BRAND_CONFIG_OVERRIDES:
+        return dict(_BRAND_CONFIG_OVERRIDES[brand])
     if brand not in BRANDS:
         return dict(DEFAULT_BRAND_CONFIG)
     return {
@@ -57,6 +62,18 @@ def brand_config_for(brand: str | None) -> dict[str, Any]:
         "max_reschedule_days": 3,
         "allow_prepaid_switch": True,
     }
+
+
+def set_brand_config_override(brand: str, config: dict[str, Any]) -> None:
+    if brand in BRANDS:
+        _BRAND_CONFIG_OVERRIDES[brand] = dict(config)
+
+
+def load_brand_config_overrides(session: Session) -> None:
+    _BRAND_CONFIG_OVERRIDES.clear()
+    for row in session.scalars(select(BrandConfig).where(BrandConfig.active.is_(True))):
+        if row.brand in BRANDS:
+            _BRAND_CONFIG_OVERRIDES[row.brand] = dict(row.config or {})
 
 
 def seed_brand_configs(session: Session | None = None) -> int:

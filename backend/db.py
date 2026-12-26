@@ -54,7 +54,7 @@ def get_db() -> Generator[Session, None, None]:
 
 def init_db() -> None:
     from backend import models
-    from backend.brand_config import seed_brand_configs
+    from backend.brand_config import load_brand_config_overrides, seed_brand_configs
 
     models.Base.metadata.create_all(bind=engine)
     additions = {
@@ -89,3 +89,5 @@ def init_db() -> None:
             )
         )
     seed_brand_configs()
+    with SessionLocal() as session:
+        load_brand_config_overrides(session)

@@ -1,0 +1,11 @@
+{
+  "name": "dellivery-ndr-rescue",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace dellivery-ndr-ops-console",
+    "dev": "npm run dev --workspace dellivery-ndr-ops-console"
+  }
+}
