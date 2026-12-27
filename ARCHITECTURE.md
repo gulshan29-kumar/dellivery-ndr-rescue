@@ -11,7 +11,7 @@ flowchart LR
     DB[("SQLAlchemy Data Store\nSQLite WAL / PostgreSQL")]
     Safety["Deterministic Safety Gates\nPII mask, opt-out, promise block, pincode pre-check"]
     Agent["Groq JSON FSM Agent\nINITIATED → CONFIRMING → terminal states"]
-    Groq["Groq API\nllama-3.3-70b-versatile"]
+    Groq["Groq API\nopenai/gpt-oss-120b"]
     Channels["Channels\nWhatsApp-style Web Adapter / Browser Voice Fallback"]
     Ops["React Ops Console\nKPIs, queue, timeline, takeover, overrides"]
 
@@ -49,7 +49,7 @@ sequenceDiagram
     TMS->>Ledger: SHA256(awb + action + canonical payload)
     alt Ledger already applied
         Ledger-->>TMS: applied response
-        TMS-->>Agent: Reuse result; do not resend
+        TMS-->>Agent: Reuse result without resending
     else Ledger pending or missing
         TMS->>Ledger: Record intent pending
         TMS->>API: POST with Idempotency-Key
