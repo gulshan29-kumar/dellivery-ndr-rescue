@@ -7,7 +7,8 @@
     },
     "frontend": {
       "root": "frontend",
-      "framework": "vite"
+      "framework": "vite",
+      "installCommand": "npm install --no-package-lock --include=optional"
     }
   },
   "rewrites": [
