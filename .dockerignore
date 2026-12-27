@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.env
+.env.*
+!.env.example
+.git/
+.github/
+venv/
+node_modules/
+frontend/node_modules/
+pytest_cache/
+reference/pilot_pack.zip
+reference/1797841775583-dellivery_pack.v1.1.zip
+eval/failures.json
+docs/eval_report.md

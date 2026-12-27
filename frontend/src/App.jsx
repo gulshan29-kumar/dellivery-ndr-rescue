@@ -133,7 +133,7 @@ function Avatar({ name, color = "violet" }) {
 
 function LoginScreen({ onLogin }) {
   const [email, setEmail] = useState("ops@dellivery.in");
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState("dellivery123");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function submit(values, isDemo = false) {
@@ -180,6 +180,7 @@ function LoginScreen({ onLogin }) {
           <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); submit({ email, password }); }}>
             <Field label="Work email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
             <Field label="Password" type="password" autoComplete="current-password" placeholder="Enter password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <div className="rounded-xl border border-violet-100 bg-violet-50 px-3 py-2.5 text-xs text-violet-800"><span className="font-bold">Demo credentials:</span> ops@dellivery.in / dellivery123</div>
             <Button variant="dark" className="w-full !py-3" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" size={16} /> : <ArrowUpRight size={16} />} Sign in</Button>
           </form>
           <div className="my-6 flex items-center gap-3"><div className="h-px flex-1 bg-slate-200" /><span className="text-xs font-medium text-slate-400">OR JUMP RIGHT IN</span><div className="h-px flex-1 bg-slate-200" /></div>
