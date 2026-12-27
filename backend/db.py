@@ -1,4 +1,5 @@
 from collections.abc import Generator
+import os
 import sqlite3
 
 from sqlalchemy import create_engine, event, inspect, text
@@ -7,13 +8,27 @@ from sqlalchemy.orm import Session, declarative_base, sessionmaker
 from backend.config import settings
 
 
-database_url = settings.database_url
-if database_url.startswith("postgresql://"):
-    database_url = database_url.replace(
-        "postgresql://",
-        "postgresql+psycopg://",
-        1,
-    )
+def normalize_database_url(database_url: str, *, on_vercel: bool = False) -> str:
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql://", 1)
+    if database_url.startswith("postgresql://"):
+        database_url = database_url.replace(
+            "postgresql://",
+            "postgresql+psycopg://",
+            1,
+        )
+    if on_vercel and database_url.startswith("sqlite:///"):
+        raw_path = database_url.removeprefix("sqlite:///")
+        if raw_path and raw_path != ":memory:" and not raw_path.startswith("/"):
+            filename = os.path.basename(raw_path.removeprefix("./")) or "dellivery.db"
+            return f"sqlite:////tmp/{filename}"
+    return database_url
+
+
+database_url = normalize_database_url(
+    settings.database_url,
+    on_vercel=bool(os.getenv("VERCEL")),
+)
 
 connect_args = (
     {"check_same_thread": False}
@@ -21,7 +36,11 @@ connect_args = (
     else {}
 )
 
-engine = create_engine(database_url, connect_args=connect_args)
+engine = create_engine(
+    database_url,
+    connect_args=connect_args,
+    pool_pre_ping=not database_url.startswith("sqlite"),
+)
 SessionLocal = sessionmaker(
     bind=engine,
     autoflush=False,

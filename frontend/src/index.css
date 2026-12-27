@@ -3,21 +3,138 @@
 @tailwind utilities;
 
 :root {
-  font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  color: #20263b;
-  background: #f5f6fa;
+  font-family: "DM Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  color: #171614;
+  background: #f6f4ef;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-* { box-sizing: border-box; }
-body { min-width: 360px; min-height: 100vh; margin: 0; }
-button, input, select, textarea { font: inherit; }
-button { cursor: pointer; }
+* {
+  box-sizing: border-box;
+}
 
-.scrollbar-soft::-webkit-scrollbar { width: 6px; height: 6px; }
-.scrollbar-soft::-webkit-scrollbar-thumb { background: #d8dbea; border-radius: 99px; }
-.scrollbar-soft::-webkit-scrollbar-track { background: transparent; }
+body {
+  min-width: 340px;
+  min-height: 100vh;
+  margin: 0;
+  color: #171614;
+  background-color: #f6f4ef;
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(217, 78, 40, 0.045), transparent 36%),
+    radial-gradient(circle at 92% 4%, rgba(30, 92, 69, 0.055), transparent 32%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
 
-.animate-in { animation: fade-up .2s ease-out both; }
-@keyframes fade-up { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.drafting-canvas {
+  background-color: #f1eee7;
+  background-image:
+    linear-gradient(to right, rgba(23, 22, 20, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 22, 20, 0.032) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.sage-canvas {
+  background-color: #eef2ee;
+  background-image: radial-gradient(rgba(30, 92, 69, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.poster-grid {
+  background-image:
+    linear-gradient(to right, rgba(246, 244, 239, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 244, 239, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scrollbar-soft::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-soft::-webkit-scrollbar-thumb {
+  background: rgba(116, 110, 100, 0.3);
+  border-radius: 999px;
+}
+
+.scrollbar-soft::-webkit-scrollbar-thumb:hover {
+  background: rgba(116, 110, 100, 0.5);
+}
+
+.scrollbar-soft::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.animate-in {
+  animation: fade-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-in-slow {
+  animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-dash {
+  stroke-dasharray: 8 7;
+  animation: dash-flow 26s linear infinite;
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -300;
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}

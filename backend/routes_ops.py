@@ -303,6 +303,12 @@ def _brand_payload(row: BrandConfig) -> dict[str, Any]:
     return {"brand": row.brand, **(row.config or {})}
 
 
+def _is_https(request: Request) -> bool:
+    forwarded_proto = request.headers.get("x-forwarded-proto", "")
+    first_proto = forwarded_proto.split(",")[0].strip().lower()
+    return first_proto == "https" or request.url.scheme == "https"
+
+
 def create_ops_router(
     *,
     agent: Agent,
@@ -335,7 +341,7 @@ def create_ops_router(
             _encode_session(settings.demo_ops_email),
             max_age=int(SESSION_TTL.total_seconds()),
             httponly=True,
-            secure=http_request.url.scheme == "https",
+            secure=_is_https(http_request),
             samesite="lax",
             path="/",
         )
@@ -348,7 +354,7 @@ def create_ops_router(
             _encode_session(settings.demo_ops_email),
             max_age=int(SESSION_TTL.total_seconds()),
             httponly=True,
-            secure=request.url.scheme == "https",
+            secure=_is_https(request),
             samesite="lax",
             path="/",
         )

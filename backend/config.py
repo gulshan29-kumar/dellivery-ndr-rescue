@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     tms_base_url: str = "https://d2fx6o52qv8n2b.cloudfront.net"
     default_tms_api_key: str = ""
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
     eval_hooks_enabled: bool = False
     database_url: str = "sqlite:///./dellivery.db"
     demo_ops_email: str = "ops@dellivery.in"

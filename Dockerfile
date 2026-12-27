@@ -1,10 +1,11 @@
 # Stage 1: build the React/Vite frontend
 FROM node:20-alpine AS frontend-build
-WORKDIR /app/frontend
-COPY frontend/package.json frontend/package-lock.json ./
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY frontend/package.json frontend/package.json
 RUN npm ci
-COPY frontend/ ./
-RUN npm run build
+COPY frontend/ frontend/
+RUN npm run build --workspace dellivery-ndr-ops-console
 
 # Stage 2: install Python dependencies and serve FastAPI + built UI
 FROM python:3.11-slim AS runtime

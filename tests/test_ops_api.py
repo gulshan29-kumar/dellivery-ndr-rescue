@@ -250,6 +250,31 @@ def test_tms_sync_imports_open_ndrs_and_skips_existing(
         assert conversation.status == "AWAITING_CUSTOMER"
 
 
+def test_postgres_url_normalization_helper() -> None:
+    from backend.db import normalize_database_url
+
+    assert (
+        normalize_database_url("postgres://user:pass@host/db")
+        == "postgresql+psycopg://user:pass@host/db"
+    )
+    assert (
+        normalize_database_url("postgresql://user:pass@host/db")
+        == "postgresql+psycopg://user:pass@host/db"
+    )
+    assert (
+        normalize_database_url("sqlite:///./dellivery.db", on_vercel=False)
+        == "sqlite:///./dellivery.db"
+    )
+    assert (
+        normalize_database_url("sqlite:///./dellivery.db", on_vercel=True)
+        == "sqlite:////tmp/dellivery.db"
+    )
+    assert (
+        normalize_database_url("sqlite:///:memory:", on_vercel=True)
+        == "sqlite:///:memory:"
+    )
+
+
 def test_built_frontend_is_served_from_fastapi_root() -> None:
     if not (Path(__file__).resolve().parents[1] / "frontend" / "dist" / "index.html").is_file():
         pytest.skip("Run npm run build in frontend/ to validate the static mount")
